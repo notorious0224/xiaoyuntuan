@@ -2,8 +2,8 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>雲朵跳跳|免費網頁小遊戲</title>
-<meta name="claude:search" content="雲朵跳跳是免費的網頁小遊戲,操控一隻會飛的白色長耳小雲狗闖過十個關卡:雲朵飛行、接肉桂捲、甜點翻牌、答題飛行、雲朵跳跳、直式除法、布丁跑跑、布丁疊疊樂、布丁地鼠和角色小百科。粉藍色的天空畫面,手機和電腦都能玩,適合國小小朋友,玩法類似 Flappy Bird 和 Doodle Jump。">
-<meta name="description" content="雲朵跳跳:免費網頁小遊戲,陪小雲團闖十個關卡,有雲朵飛行、接肉桂捲、甜點翻牌、答題飛行、雲朵跳跳和三位數除以一位數的直式除法練習和三款布丁小遊戲,手機電腦都能玩。">
+<meta name="claude:search" content="雲朵跳跳是免費的網頁小遊戲,操控一隻會飛的白色長耳小雲狗闖過九個關卡:雲朵飛行、接肉桂捲、甜點翻牌、答題飛行、雲朵跳跳、布丁跑跑、布丁疊疊樂、布丁地鼠和角色小百科。粉藍色的天空畫面,手機和電腦都能玩,適合國小小朋友,玩法類似 Flappy Bird 和 Doodle Jump。">
+<meta name="description" content="雲朵跳跳:免費網頁小遊戲,陪小雲團闖九個關卡,有雲朵飛行、接肉桂捲、甜點翻牌、答題飛行、雲朵跳跳和三款布丁小遊戲,手機電腦都能玩。">
 <meta property="og:title" content="雲朵跳跳">
 <style>
 :root{--bg:#cfeaff;--ink:#35507a;--card:#fff;--acc:#ff8fb3;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -28,23 +28,17 @@ button.alt{background:var(--card);color:var(--ink);border:2px solid var(--acc)}
 .bar i{position:absolute;left:0;top:0;bottom:0;background:#9ad0ff;width:0;transition:width .4s}
 .bar b{position:absolute;top:2px;transition:left .4s;font-size:20px}
 .ok{background:#4caf7a!important}.no{background:#e0605e!important}
-.dv{display:grid;grid-template-columns:34px repeat(3,48px);gap:4px 0;justify-content:center}
-.dv>*{height:48px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700}
-.dv input{width:44px;height:44px;font:inherit;text-align:center;border:2px dashed var(--acc);border-radius:8px;background:var(--card);color:var(--ink);padding:0;margin:0}
-.dv .t{border-top:3px solid var(--ink)}.dv .l{border-left:3px solid var(--ink);border-top-left-radius:14px}
-.dv .b{color:#4a8fe0}.dv .u{border-bottom:3px solid var(--ink)}
-.dv input.ok,.dv input.no{color:#fff;border-style:solid}
 .card:not(.up){background-image:var(--pup);background-size:72%;background-repeat:no-repeat;background-position:center}.pi{width:44px;height:44px;vertical-align:middle}
 </style></head><body>
 <div id="app">
 <div id="hud"><button class="alt" id="hm" onclick="menu()" style="display:none">🏠 首頁</button><span id="hs">雲朵跳跳</span><span id="hl"></span><span id="hp"></span></div>
 <div id="box"><canvas id="c"></canvas><div id="ov"></div></div>
-<p style="font-size:16px;opacity:.7;text-align:center">雲朵跳跳:免費網頁小遊戲,包含雲朵飛行、接肉桂捲、甜點翻牌、答題飛行、雲朵跳跳、直式除法、布丁跑跑、布丁疊疊樂、布丁地鼠、角色小百科十個關卡,手機和電腦都能玩,適合國小小朋友。</p>
+<p style="font-size:16px;opacity:.7;text-align:center">雲朵跳跳:免費網頁小遊戲,包含雲朵飛行、接肉桂捲、甜點翻牌、答題飛行、雲朵跳跳、布丁跑跑、布丁疊疊樂、布丁地鼠、角色小百科九個關卡,手機和電腦都能玩,適合國小小朋友。</p>
 </div>
 <script>
 const $=s=>document.querySelector(s),cv=$('#c'),g=cv.getContext('2d'),ov=$('#ov'),W=360,H=520;
 cv.width=W;cv.height=H;
-const NAMES=['① 雲朵飛行','② 接肉桂捲','③ 甜點翻牌','④ 答題飛行','⑤ 雲朵跳跳','⑥ 直式除法','⑦ 布丁跑跑','⑧ 布丁疊疊樂','⑨ 布丁地鼠','⑩ 角色小百科'];
+const NAMES=['① 雲朵飛行','② 接肉桂捲','③ 甜點翻牌','④ 答題飛行','⑤ 雲朵跳跳','⑥ 布丁跑跑','⑦ 布丁疊疊樂','⑧ 布丁地鼠','⑨ 角色小百科'];
 let TK=0,S={stage:0,score:0,lives:3,run:false,all:false},keys={},px=180,tap=0,st={},raf;
 const R=(a,b)=>a+Math.random()*(b-a),sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 function hud(){$('#hm').style.display=S.stage>=0?'':'none';$('#hs').textContent=S.stage>=0?NAMES[S.stage]:'';$('#hl').textContent='❤️'.repeat(Math.max(S.lives,0));$('#hp').textContent='⭐ '+S.score}
@@ -80,11 +74,11 @@ function sky(){g.fillStyle='#bfe3ff';g.fillRect(0,0,W,H);g.fillStyle='rgba(255,2
 function em(t,x,y,s=28){g.font=s+'px serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y)}
 
 function menu(){TK++;cv.style.cursor='';S.stage=-1;S.run=false;cancelAnimationFrame(raf);hud();
- show(`<h1>${PI} 雲朵跳跳</h1><p>小雲團是一隻會飛的小雲狗,闖過十個關卡!<br>點一下/空白鍵拍耳朵,滑動或←→移動</p>
+ show(`<h1>${PI} 雲朵跳跳</h1><p>小雲團是一隻會飛的小雲狗,闖過九個關卡!<br>點一下/空白鍵拍耳朵,滑動或←→移動</p>
  <button onclick="S.all=true;S.score=0;start(0)">全部連續挑戰</button>
  <div class="row">${NAMES.map((n,i)=>`<button class="alt" onclick="S.all=false;start(${i})">${n}</button>`).join('')}</div>`)}
 function start(i){TK++;S.stage=i;S.lives=3;hide();hud();cancelAnimationFrame(raf);tap=0;cv.style.cursor=i==4?`url(${PUP}) 32 36, auto`:'';
- if(i==2)memory();else if(i==3)quiz();else if(i==5)divide();else if(i==8)whack();else if(i==9)wiki();else{init[i]();S.run=true;loop()}}
+ if(i==2)memory();else if(i==3)quiz();else if(i==7)whack();else if(i==8)wiki();else{init[i]();S.run=true;loop()}}
 function loop(){if(!S.run)return;st.t++;upd[S.stage]();drw[S.stage]();tap=0;raf=requestAnimationFrame(loop)}
 function hit(){S.lives--;hud();if(S.lives<=0){S.run=false;show(`<h1>😵 再試一次?</h1><p>得分 ${S.score}</p><div class="row"><button onclick="start(${S.stage})">重玩本關</button><button class="alt" onclick="menu()">回選單</button></div>`);return false}return true}
 function win(){S.run=false;S.score+=S.lives*20;hud();const last=S.stage==NAMES.length-1;
@@ -92,7 +86,7 @@ function win(){S.run=false;S.score+=S.lives*20;hud();const last=S.stage==NAMES.l
 
 const init=[()=>{st={t:0,y:260,vy:0,pipes:[],n:0,done:0};for(let i=0;i<3;i++)addPipe(420+i*190)},
  ()=>{st={t:0,x:180,items:[],got:0}},null,null,
- ()=>{st={t:0,x:180,y:440,vy:-9,h:0,pl:[]};for(let i=0;i<9;i++)st.pl.push({x:i?R(10,W-70):150,y:H-30-i*62,w:60});},null,
+ ()=>{st={t:0,x:180,y:440,vy:-9,h:0,pl:[]};for(let i=0;i<9;i++)st.pl.push({x:i?R(10,W-70):150,y:H-30-i*62,w:60});},
  ()=>{st={t:0,y:424,vy:0,obs:[],got:0,nx:40,sp:3.4}},()=>{st={t:0,bl:[{x:100,w:160}],x:0,d:1,w:160}}];
 function addPipe(x){st.pipes.push({x,gy:R(150,370),d:0})}
 const upd=[()=>{const s=st;if(tap)s.vy=-6;s.vy+=.34;s.y+=s.vy;
@@ -110,7 +104,7 @@ const upd=[()=>{const s=st;if(tap)s.vy=-6;s.vy+=.34;s.y+=s.vy;
   if(s.y<H/2){const d=H/2-s.y;s.y=H/2;s.h+=d;s.pl.forEach(p=>p.y+=d)}
   s.pl=s.pl.filter(p=>p.y<H+20);while(s.pl.length<9){const t=s.pl.reduce((m,p)=>Math.min(m,p.y),H);s.pl.push({x:R(10,W-70),y:t-R(55,85),w:60})}
   hudH();if(s.h>=1500){win();return}
-  if(s.y>H+30&&hit()){s.pl.push({x:150,y:H-30,w:60});s.x=180;s.y=H-60;s.vy=-10}},null,
+  if(s.y>H+30&&hit()){s.pl.push({x:150,y:H-30,w:60});s.x=180;s.y=H-60;s.vy=-10}},
  ()=>{const s=st;if((tap||keys.ArrowUp)&&s.y>=424)s.vy=-12;s.vy+=.62;s.y+=s.vy;if(s.y>424){s.y=424;s.vy=0}
   s.sp=3.4+s.got*.18;if(--s.nx<=0){s.nx=55+Math.floor(R(0,40));const o=Math.random()<.65;s.obs.push({x:W+30,o,y:o?430:R(320,400)})}
   s.obs.forEach(b=>{b.x-=s.sp;if(!b.d&&Math.abs(b.x-90)<26){
@@ -127,7 +121,7 @@ const drw=[()=>{sky();st.pipes.forEach(p=>{g.fillStyle='#fff';g.strokeStyle='#9c
    [p.gy-65,p.gy+65].forEach(y=>{g.beginPath();g.arc(p.x,y,36,0,7);g.fill();g.stroke()})});
   pup(180,st.y,16,st.t);g.fillStyle='#35507a';em('',0,0);g.font='16px sans-serif';g.fillText('通過 '+st.done+' / 8',60,20)},
  ()=>{sky();st.items.forEach(i=>em(i.b?'🌧️':'🥐',i.x,i.y));pup(st.x,H-45,22,st.t);g.fillStyle='#35507a';g.font='16px sans-serif';g.fillText('肉桂捲 '+st.got+' / 12',60,20)},null,null,
- ()=>{sky();st.pl.forEach(p=>{g.fillStyle='#fff';g.strokeStyle='#9cc4ee';g.lineWidth=2;g.beginPath();g.roundRect?g.roundRect(p.x,p.y,p.w,14,7):g.rect(p.x,p.y,p.w,14);g.fill();g.stroke()});pup(st.x,st.y,16,st.t*(st.vy<0?1.5:.5))},null,
+ ()=>{sky();st.pl.forEach(p=>{g.fillStyle='#fff';g.strokeStyle='#9cc4ee';g.lineWidth=2;g.beginPath();g.roundRect?g.roundRect(p.x,p.y,p.w,14,7):g.rect(p.x,p.y,p.w,14);g.fill();g.stroke()});pup(st.x,st.y,16,st.t*(st.vy<0?1.5:.5))},
  ()=>{const s=st;sky();g.fillStyle='#ffe9a8';g.fillRect(0,446,W,H-446);g.fillStyle='#e8c46c';g.fillRect(0,446,W,6);
   s.obs.forEach(b=>em(b.o?'🪨':'🍮',b.x,b.o?430:b.y,b.o?34:30));
   bud(90,s.y,22,s.t);g.fillStyle='#35507a';g.font='16px sans-serif';g.textAlign='left';g.fillText('布丁 '+s.got+' / 10',12,24);
@@ -153,28 +147,8 @@ function quiz(){const tk=TK;let pool=sh(QB),i=0,ok=0;
   ov.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;ov.querySelectorAll('.opts button').forEach(x=>x.disabled=1);
    if(k==q[2]){b.classList.add('ok');ok++;S.score+=10;hud()}else{b.classList.add('no');ov.querySelectorAll('.opts button')[q[2]].classList.add('ok')}
    setTimeout(()=>{if(tk==TK)next()},900)})};next()}
-function divide(){let n=0;
- const nextQ=()=>{if(n>=5){win();return}n++;
-  const d=2+Math.floor(Math.random()*8),A=100+Math.floor(Math.random()*900),dg=String(A).split('').map(Number),s=dg[0]>=d?0:1;
-  let rem=0,cur,steps=[];
-  for(let c=s;c<3;c++){cur=c==s?(s?dg[0]*10+dg[1]:dg[0]):rem*10+dg[c];const q=Math.floor(cur/d),pr=q*d;rem=cur-pr;steps.push({c,q,pr,rem})}
-  const inp=(a,k='')=>`<div class="${k}"><input data-a="${a}" inputmode="numeric" maxlength="1" autocomplete="off"></div>`,tx=(t,k='')=>`<div class="${k}">${t}</div>`,bl='<div></div>';
-  let h=bl;for(let j=0;j<3;j++)h+=j<s?bl:inp(steps[j-s].q);
-  h+=tx(d);dg.forEach((x,j)=>h+=tx(x,j?'t':'t l'));
-  steps.forEach(p=>{const ps=String(p.pr);h+=bl;
-   for(let j=0;j<3;j++){const k=j-(p.c-ps.length+1);h+=k>=0&&k<ps.length?inp(ps[k],'u'):bl}
-   h+=bl;for(let j=0;j<3;j++)h+=j==p.c?inp(p.rem):(j==p.c+1?tx(dg[j],'b'):bl)});
-  show(`<h1>${PI} ⑥ 直式除法</h1><p>第 ${n}/5 題:${A} ÷ ${d}<br>把所有空格填好(商、乘積、餘數)</p><div class="dv">${h}</div><p id="msg">&nbsp;</p><div class="row"><button id="ck">檢查答案</button><button class="alt" id="sa">看答案</button><button id="nx" style="display:none">${n==5?'完成 ▶':'下一題 ▶'}</button></div>`);
-  const ins=[...ov.querySelectorAll('.dv input')],msg=$('#msg');let tries=0,done=0;
-  const fin=pt=>{done=1;ins.forEach(i=>i.disabled=1);$('#ck').style.display='none';$('#sa').style.display='none';$('#nx').style.display='';if(pt){S.score+=pt;hud()}};
-  ins.forEach((el,k)=>{el.oninput=()=>{el.value=el.value.replace(/\D/g,'').slice(-1);el.classList.remove('ok','no');if(el.value&&ins[k+1])ins[k+1].focus()};el.onfocus=()=>el.select();el.onkeydown=e=>{if(e.key=='Enter')$('#ck').click()}});
-  $('#ck').onclick=()=>{if(done)return;tries++;let all=1;ins.forEach(i=>{const ok=i.value===i.dataset.a;i.classList.toggle('ok',ok);i.classList.toggle('no',!ok&&i.value!=='');if(!ok)all=0});
-   if(all){const pt=tries==1?15:8;msg.textContent='🎉 全對!+'+pt;fin(pt)}else msg.textContent='紅色的再想想,空白的還沒填喔'};
-  $('#sa').onclick=()=>{ins.forEach(i=>{i.value=i.dataset.a;i.classList.add('ok')});msg.textContent=`答案:商 ${Math.floor(A/d)} 餘 ${A%d}`;fin(0)};
-  $('#nx').onclick=nextQ;ins[0].focus()};
- nextQ()}
 function whack(){const tk=TK;let got=0,cur=-1,bad=0,timer;
- show(`<h1>${PI} ⑨ 布丁地鼠</h1><p id="wc">打到 🍮 0 / 10,別打到 🌶️</p><div id="grid" style="grid-template-columns:repeat(3,1fr)">${'<button class="card up"></button>'.repeat(9)}</div><p>洞裡冒出來的 🍮 點一下就得分</p>`);
+ show(`<h1>${PI} ⑧ 布丁地鼠</h1><p id="wc">打到 🍮 0 / 10,別打到 🌶️</p><div id="grid" style="grid-template-columns:repeat(3,1fr)">${'<button class="card up"></button>'.repeat(9)}</div><p>洞裡冒出來的 🍮 點一下就得分</p>`);
  const cells=[...ov.querySelectorAll('#grid button')];
  const tick=()=>{if(tk!=TK){clearInterval(timer);return}if(cur>=0)cells[cur].textContent='';cur=Math.floor(Math.random()*9);bad=Math.random()<.25;cells[cur].textContent=bad?'🌶️':'🍮'};
  timer=setInterval(tick,950);tick();
@@ -182,9 +156,9 @@ function whack(){const tk=TK;let got=0,cur=-1,bad=0,timer;
   if(bad){if(!hit())clearInterval(timer)}else{got++;S.score+=3;hud();$('#wc').textContent='打到 🍮 '+got+' / 10,別打到 🌶️';if(got>=10){clearInterval(timer);win()}}})}
 function wiki(){const tk=TK;let i=0,ok=0;
  const Q=sh([['大耳狗最特別的本領是什麼?',['用大耳朵飛','在水裡呼吸','會隱形'],0],['大耳狗最愛吃什麼?',['肉桂捲','披薩','漢堡'],0],['大耳狗的生日是哪一天?',['3 月 6 日','4 月 16 日','11 月 1 日'],0],['大耳狗小時候是在哪裡被撿到的?',['咖啡廳','學校','公園'],0],['布丁狗是哪一種狗?',['黃金獵犬','柴犬','貴賓狗'],0],['布丁狗戴什麼帽子?',['咖啡色貝雷帽','棒球帽','紅色蝴蝶結'],0],['布丁狗的生日是哪一天?',['4 月 16 日','3 月 6 日','11 月 1 日'],0],['布丁狗最愛吃什麼?',['焦糖布丁','巧克力','冰淇淋'],0],['Muffin 是布丁狗的好朋友,牠是什麼動物?',['倉鼠','烏龜','小鳥'],0]]).slice(0,5);
- const info=()=>show(`<h1>${PI} ⑩ 角色小百科</h1><div style="text-align:left;width:100%"><p><b>☁️ 大耳狗</b><br>三麗鷗的角色,生日 3 月 6 日。白色小狗,能拍動大耳朵在空中飛,最愛肉桂捲,小時候在咖啡廳被撿到。</p><p><b>🍮 布丁狗</b><br>三麗鷗的角色,1996 年登場,生日 4 月 16 日。黃金獵犬,戴咖啡色貝雷帽,愛吃焦糖布丁和牛奶,最擅長睡覺和「布丁體操」。好朋友有 Muffin(倉鼠)、Scone(老鼠)、Custard(小鳥)和 Macaroon。</p><p>大耳狗、布丁狗是三麗鷗的角色與商標,本遊戲為個人自製,與三麗鷗無關。</p></div><button id="go">看完了,開始小測驗!</button>`);
+ const info=()=>show(`<h1>${PI} ⑨ 角色小百科</h1><div style="text-align:left;width:100%"><p><b>☁️ 大耳狗</b><br>三麗鷗的角色,生日 3 月 6 日。白色小狗,能拍動大耳朵在空中飛,最愛肉桂捲,小時候在咖啡廳被撿到。</p><p><b>🍮 布丁狗</b><br>三麗鷗的角色,1996 年登場,生日 4 月 16 日。黃金獵犬,戴咖啡色貝雷帽,愛吃焦糖布丁和牛奶,最擅長睡覺和「布丁體操」。好朋友有 Muffin(倉鼠)、Scone(老鼠)、Custard(小鳥)和 Macaroon。</p><p>大耳狗、布丁狗是三麗鷗的角色與商標,本遊戲為個人自製,與三麗鷗無關。</p></div><button id="go">看完了,開始小測驗!</button>`);
  const ask=()=>{if(tk!=TK)return;
-  if(i>=5){if(ok>=4)win();else show(`<h1>差一點!</h1><p>答對 ${ok} / 5,要答對 4 題才過關</p><div class="row"><button onclick="start(9)">再試一次</button><button class="alt" onclick="menu()">回選單</button></div>`);return}
+  if(i>=5){if(ok>=4)win();else show(`<h1>差一點!</h1><p>答對 ${ok} / 5,要答對 4 題才過關</p><div class="row"><button onclick="start(8)">再試一次</button><button class="alt" onclick="menu()">回選單</button></div>`);return}
   const q=Q[i++],o=sh(q[1].map((t,k)=>[t,k==q[2]]));
   show(`<h1>${PI} 小測驗 ${i}/5</h1><div class="q">${q[0]}</div><div class="opts">${o.map(x=>`<button class="alt" data-c="${x[1]?1:0}">${x[0]}</button>`).join('')}</div>`);
   const bs=[...ov.querySelectorAll('.opts button')];
