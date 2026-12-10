@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>雲朵跳跳|免費網頁小遊戲</title>
-<meta name="claude:search" content="雲朵跳跳是免費的網頁小遊戲,操控一隻會飛的白色長耳小雲狗闖過九個關卡:雲朵飛行、接肉桂捲、甜點翻牌、答題飛行、雲朵跳跳、布丁跑跑、布丁疊疊樂、布丁地鼠和角色小百科。粉藍色的天空畫面,手機和電腦都能玩,適合國小小朋友,玩法類似 Flappy Bird 和 Doodle Jump。">
-<meta name="description" content="雲朵跳跳:免費網頁小遊戲,陪小雲團闖九個關卡,有雲朵飛行、接肉桂捲、甜點翻牌、答題飛行、雲朵跳跳和三款布丁小遊戲,手機電腦都能玩。">
-<meta property="og:title" content="雲朵跳跳">
+<title>小雲團大冒險|免費網頁小遊戲</title>
+<meta name="claude:search" content="小雲團大冒險是免費的網頁小遊戲,操控一隻會飛的白色長耳小雲狗闖過九個關卡:雲朵飛行、接肉桂捲、甜點翻牌、答題飛行、雲朵跳跳、布丁跑跑、布丁疊疊樂、布丁地鼠和角色小百科。粉藍色的天空畫面,手機和電腦都能玩,適合國小小朋友,玩法類似 Flappy Bird 和 Doodle Jump。">
+<meta name="description" content="小雲團大冒險:免費網頁小遊戲,陪小雲團闖九個關卡,有雲朵飛行、接肉桂捲、甜點翻牌、答題飛行、雲朵跳跳和三款布丁小遊戲,手機電腦都能玩,不用下載的兒童益智小遊戲。">
+<meta property="og:title" content="小雲團大冒險">
 <style>
 :root{--bg:#cfeaff;--ink:#35507a;--card:#fff;--acc:#ff8fb3;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c2a44;--ink:#e6efff;--card:#2a3b5e}}
@@ -31,9 +31,9 @@ button.alt{background:var(--card);color:var(--ink);border:2px solid var(--acc)}
 .card:not(.up){background-image:var(--pup);background-size:72%;background-repeat:no-repeat;background-position:center}.pi{width:44px;height:44px;vertical-align:middle}
 </style></head><body>
 <div id="app">
-<div id="hud"><button class="alt" id="hm" onclick="menu()" style="display:none">🏠 首頁</button><span id="hs">雲朵跳跳</span><span id="hl"></span><span id="hp"></span></div>
+<div id="hud"><button class="alt" id="hm" onclick="menu()" style="display:none">🏠 首頁</button><span id="hs">小雲團大冒險</span><span id="hl"></span><span id="hp"></span></div>
 <div id="box"><canvas id="c"></canvas><div id="ov"></div></div>
-<p style="font-size:16px;opacity:.7;text-align:center">雲朵跳跳:免費網頁小遊戲,包含雲朵飛行、接肉桂捲、甜點翻牌、答題飛行、雲朵跳跳、布丁跑跑、布丁疊疊樂、布丁地鼠、角色小百科九個關卡,手機和電腦都能玩,適合國小小朋友。</p>
+<p style="font-size:16px;opacity:.7;text-align:center">小雲團大冒險:免費網頁小遊戲,包含雲朵飛行、接肉桂捲、甜點翻牌、答題飛行、雲朵跳跳、布丁跑跑、布丁疊疊樂、布丁地鼠、角色小百科九個關卡,手機和電腦都能玩,適合國小小朋友。</p>
 </div>
 <script>
 const $=s=>document.querySelector(s),cv=$('#c'),g=cv.getContext('2d'),ov=$('#ov'),W=360,H=520;
@@ -74,7 +74,7 @@ function sky(){g.fillStyle='#bfe3ff';g.fillRect(0,0,W,H);g.fillStyle='rgba(255,2
 function em(t,x,y,s=28){g.font=s+'px serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y)}
 
 function menu(){TK++;cv.style.cursor='';S.stage=-1;S.run=false;cancelAnimationFrame(raf);hud();
- show(`<h1>${PI} 雲朵跳跳</h1><p>小雲團是一隻會飛的小雲狗,闖過九個關卡!<br>點一下/空白鍵拍耳朵,滑動或←→移動</p>
+ show(`<h1>${PI} 小雲團大冒險</h1><p>小雲團是一隻會飛的小雲狗,闖過九個關卡!<br>點一下/空白鍵拍耳朵,滑動或←→移動</p>
  <button onclick="S.all=true;S.score=0;start(0)">全部連續挑戰</button>
  <div class="row">${NAMES.map((n,i)=>`<button class="alt" onclick="S.all=false;start(${i})">${n}</button>`).join('')}</div>`)}
 function start(i){TK++;S.stage=i;S.lives=3;hide();hud();cancelAnimationFrame(raf);tap=0;cv.style.cursor=i==4?`url(${PUP}) 32 36, auto`:'';
